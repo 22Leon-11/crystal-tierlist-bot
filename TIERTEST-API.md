@@ -78,6 +78,9 @@ Entfernt die aktuelle Ticket-Auswahl für diesen Tester.
 ## Bedingungen und Fehler
 
 - Das Minecraft-Konto muss im jeweiligen Profil über Discord verifiziert sein.
+- Der Discord-Account braucht zusätzlich die Tier-Test-Zugriffsrolle `1536445654417801226`. Die Rolle wird bei jeder Ticket-API-Aktion im passenden Guild geprüft. Falls Crystal und Mace unterschiedliche Guild-Rollen verwenden, kann `TIERTEST_ACCESS_ROLE_ID` je `.env.<profil>` gesetzt werden.
+- Auf Minecraft-Seite braucht der Spieler `vprac.tiertest` (standardmäßig nur Operatoren; per LuckPerms gezielt vergeben).
+- Wenn ein Tester in beiden Profilen aktiv ist, muss er im Spiel zuerst `/tiertest selecttierlist crystal` oder `/tiertest selecttierlist mace` setzen.
 - Tickets werden nur für den Tester angeboten, dessen Discord-ID in `activeTickets[ticketId].testerId` gespeichert ist.
 - Die API prüft für Close, Evalpass und Skip die vorhandenen Rollenregeln der jeweiligen Discord-Commands.
 - Discord Slash Commands lassen sich nicht durch einen API-Request so ausführen, als hätte der Tester selbst auf Discord geklickt. Stattdessen ruft der Bot intern dieselbe Command-Logik auf; Tester-ID und Tester-Erwähnung bleiben korrekt. Discords Audit-Log sieht die Bot-Aktion.

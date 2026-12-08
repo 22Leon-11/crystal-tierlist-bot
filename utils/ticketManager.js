@@ -27,6 +27,7 @@ async function getTester(profile, client, minecraftUsername) {
     if (!guild) return { error: 'guild_unavailable', status: 503 };
     const member = await guild.members.fetch(linked.discordUserId).catch(() => null);
     if (!member) return { error: 'tester_not_in_guild', status: 403 };
+    // This shared API role gates every in-game tier-test ticket endpoint.
     const accessRoleId = profile.config.TIERTEST_ACCESS_ROLE_ID || '1536445654417801226';
     if (!member.roles.cache.has(accessRoleId)) {
         return { error: 'tester_missing_tiertest_role', status: 403 };
