@@ -20,7 +20,7 @@ function createVerificationApi({ client, profiles, token, port: configuredPort }
     const server = http.createServer(async (request, response) => {
         response.setHeader('Content-Type', 'application/json; charset=utf-8');
         const url = new URL(request.url, 'http://localhost');
-        const route = /^\/api\/(?:([a-z0-9_-]+)\/)?(verify|recent-tests|queue(?:\/join|\/leave)?|tiertest\/(?:tickets|options|select|deselect|close|passeval|skip))$/i.exec(url.pathname);
+        const route = /^\/api\/(?:([a-z0-9_-]+)\/)?(verify|recent-tests|queue(?:\/join|\/leave)?|tiertest\/(?:tickets|options|select|deselect|close|passeval|skip|next|queue\/(?:open|close)))$/i.exec(url.pathname);
         const legacyAction = request.method === 'POST' && url.pathname === '/verify'
             ? 'verify'
             : request.method === 'GET' && url.pathname === '/recent-tests'
@@ -54,7 +54,11 @@ function createVerificationApi({ client, profiles, token, port: configuredPort }
                     const testerUsername = url.searchParams.get('testerUsername') || url.searchParams.get('tester');
                     if (!testerUsername) return respond(response, 400, { ok: false, error: 'tester_username_required' });
                     result = await ticketManager.listTesterTickets(profile, client, testerUsername);
-                } else if (request.method === 'POST' && ['tiertest/select', 'tiertest/deselect', 'tiertest/close', 'tiertest/passeval', 'tiertest/skip'].includes(action)) {
+                } else if (request.method === 'POST' && [
+                    'tiertest/select', 'tiertest/deselect', 'tiertest/close',
+                    'tiertest/passeval', 'tiertest/skip', 'tiertest/next',
+                    'tiertest/queue/open', 'tiertest/queue/close'
+                ].includes(action)) {
                     const body = await readJson(request);
                     const testerUsername = String(body.testerUsername || body.tester || '').trim();
                     if (!testerUsername) return respond(response, 400, { ok: false, error: 'tester_username_required' });
@@ -68,6 +72,16 @@ function createVerificationApi({ client, profiles, token, port: configuredPort }
                         );
                     } else if (action === 'tiertest/deselect') {
                         result = await ticketManager.deselectTicket(profile, client, testerUsername);
+                    } else if (action === 'tiertest/next') {
+                        result = await ticketManager.runNext(profile, client, testerUsername);
+                    } else if (action === 'tiertest/queue/open' || action === 'tiertest/queue/close') {
+                        result = await ticketManager.runQueueAction(
+                            profile,
+                            client,
+                            testerUsername,
+                            action.endsWith('/open') ? 'open' : 'close',
+                            body.region
+                        );
                     } else {
                         const commandAction = action.slice('tiertest/'.length);
                         result = await ticketManager.runSelectedAction(

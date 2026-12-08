@@ -27,6 +27,7 @@ Der API-Token muss ausschließlich im Plugin auf dem Server liegen. Gib ihn niem
 ```
 
 Die Auswahl wird pro Profil und Tester im Speicher gehalten. Nach einem Bot-Neustart muss das Ticket erneut ausgewählt werden.
+Die Antwort enthält `selected` und ein kompaktes `player`-Objekt mit Minecraft-Name, Region, Ticket-ID und Ticket-Kanal. Das Plugin kann diese Werte sofort in der Chat-Antwort anzeigen.
 
 ### Tier-Tab-Completion
 
@@ -74,6 +75,30 @@ Ruft den bestehenden `/skip`-Handler auf und löscht das Ticket nach fünf Sekun
 ```
 
 Entfernt die aktuelle Ticket-Auswahl für diesen Tester.
+Die Antwort enthält `deselected` und `player` mit den Daten des zuvor ausgewählten Spielers, damit das Plugin ihn beim Deselect ebenfalls anzeigen kann. Wenn nichts ausgewählt war, kommt `player: null`.
+
+### `/tiertest next`
+
+`POST /api/<profil>/tiertest/next`
+
+```json
+{ "testerUsername": "TesterName" }
+```
+
+Ruft dieselbe Queue-/Ticket-Logik wie `/next` auf: Der nächste Spieler wird aus der Region-Queue gezogen und ein Discord-Ticket erstellt. Das neue Ticket wird automatisch ausgewählt. Die Antwort gibt den gezogenen Spieler im `ticket`-Objekt und die aktualisierte Queue zurück.
+
+### `/tiertest queue open|close`
+
+`POST /api/<profil>/tiertest/queue/open` beziehungsweise `/api/<profil>/tiertest/queue/close`
+
+```json
+{
+  "testerUsername": "TesterName",
+  "region": "EU"
+}
+```
+
+`region` ist optional, wenn das verifizierte Discord-Konto genau eine Region-Rolle hat. Open meldet den Tester als aktiv an und veröffentlicht/aktualisiert das Queue-Panel. Close meldet ihn ab; wenn kein Tester mehr aktiv ist, wird die Queue wie beim bestehenden `/stop` geschlossen und geleert.
 
 ## Bedingungen und Fehler
 
@@ -83,5 +108,6 @@ Entfernt die aktuelle Ticket-Auswahl für diesen Tester.
 - Wenn ein Tester in beiden Profilen aktiv ist, muss er im Spiel zuerst `/tiertest selecttierlist crystal` oder `/tiertest selecttierlist mace` setzen.
 - Tickets werden nur für den Tester angeboten, dessen Discord-ID in `activeTickets[ticketId].testerId` gespeichert ist.
 - Die API prüft für Close, Evalpass und Skip die vorhandenen Rollenregeln der jeweiligen Discord-Commands.
+- `/tiertest next` und Queue open/close verlangen zusätzlich die konfigurierte Start-/Queue-Rolle und eine passende Region-Rolle.
 - Discord Slash Commands lassen sich nicht durch einen API-Request so ausführen, als hätte der Tester selbst auf Discord geklickt. Stattdessen ruft der Bot intern dieselbe Command-Logik auf; Tester-ID und Tester-Erwähnung bleiben korrekt. Discords Audit-Log sieht die Bot-Aktion.
-- Fehler werden als JSON mit `ok: false` und einem maschinenlesbaren `error` zurückgegeben. Häufige Codes: `tester_not_verified`, `tester_missing_close_role`, `tester_missing_ticket_role`, `no_ticket_selected`, `selected_ticket_no_longer_active`, `invalid_tier`, `evalpass_not_allowed_for_high_tier`.
+- Fehler werden als JSON mit `ok: false` und einem maschinenlesbaren `error` zurückgegeben. Häufige Codes: `tester_not_verified`, `tester_missing_close_role`, `tester_missing_ticket_role`, `tester_missing_start_role`, `tester_missing_region_role`, `tester_queue_not_open`, `queue_empty`, `no_ticket_selected`, `selected_ticket_no_longer_active`, `invalid_tier`, `evalpass_not_allowed_for_high_tier`.
