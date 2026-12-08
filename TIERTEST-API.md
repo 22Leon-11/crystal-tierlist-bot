@@ -1,0 +1,84 @@
+# Ingame-Ticketmanager API
+
+Diese Endpunkte sind für ein serverseitiges Minecraft-Plugin gedacht. Ersetze `<profil>` durch `crystal` oder `mace`.
+
+Alle Requests brauchen diesen Header:
+
+```http
+Authorization: Bearer <VERIFY_API_TOKEN>
+Content-Type: application/json
+```
+
+Der API-Token muss ausschließlich im Plugin auf dem Server liegen. Gib ihn niemals an Minecraft-Spieler oder den Client weiter. Der Plugin-Code muss `testerUsername` aus dem tatsächlichen Ausführer des Minecraft-Commands übernehmen und darf den Wert nicht frei aus Spieler-Eingaben akzeptieren.
+
+## Verfügbare Commands und API-Aufrufe
+
+### `/tiertest select <player>`
+
+`GET /api/<profil>/tiertest/tickets?testerUsername=<MinecraftName>` listet aktive Tickets, in denen der verifizierte Tester als `testerId` eingetragen ist.
+
+`POST /api/<profil>/tiertest/select`
+
+```json
+{
+  "testerUsername": "TesterName",
+  "playerUsername": "PlayerName"
+}
+```
+
+Die Auswahl wird pro Profil und Tester im Speicher gehalten. Nach einem Bot-Neustart muss das Ticket erneut ausgewählt werden.
+
+### Tier-Tab-Completion
+
+`GET /api/<profil>/tiertest/options` liefert die möglichen Aktionen und Tiers. Für `/tiertest close <tier>` verwende `tiers[].value` als Eingabewert und `tiers[].name` als Anzeigenamen. Beispiele sind `ht1` / `High Tier 1` und `lt1` / `Low Tier 1`.
+
+### `/tiertest close <tier>`
+
+`POST /api/<profil>/tiertest/close`
+
+```json
+{
+  "testerUsername": "TesterName",
+  "tierEarned": "ht1"
+}
+```
+
+Der API-Handler prüft Verifizierung, ausgewähltes Ticket und dieselbe Close-Rolle wie `/close`. Danach ruft er den bestehenden `/close`-Command-Handler mit dem verifizierten Tester als Ausführer auf. Die normalen Rollen-, Rank-, Ergebnis- und Cooldown-Aktionen laufen dadurch wie beim Discord-Command; das Ticket wird nach fünf Sekunden gelöscht.
+
+### `/tiertest passeval`
+
+`POST /api/<profil>/tiertest/passeval`
+
+```json
+{ "testerUsername": "TesterName" }
+```
+
+Ruft den bestehenden `/evalpass`-Handler auf. Die Aktion ist für High-Tier-Tickets gesperrt.
+
+### `/tiertest skip`
+
+`POST /api/<profil>/tiertest/skip`
+
+```json
+{ "testerUsername": "TesterName" }
+```
+
+Ruft den bestehenden `/skip`-Handler auf und löscht das Ticket nach fünf Sekunden.
+
+### `/tiertest deselect`
+
+`POST /api/<profil>/tiertest/deselect`
+
+```json
+{ "testerUsername": "TesterName" }
+```
+
+Entfernt die aktuelle Ticket-Auswahl für diesen Tester.
+
+## Bedingungen und Fehler
+
+- Das Minecraft-Konto muss im jeweiligen Profil über Discord verifiziert sein.
+- Tickets werden nur für den Tester angeboten, dessen Discord-ID in `activeTickets[ticketId].testerId` gespeichert ist.
+- Die API prüft für Close, Evalpass und Skip die vorhandenen Rollenregeln der jeweiligen Discord-Commands.
+- Discord Slash Commands lassen sich nicht durch einen API-Request so ausführen, als hätte der Tester selbst auf Discord geklickt. Stattdessen ruft der Bot intern dieselbe Command-Logik auf; Tester-ID und Tester-Erwähnung bleiben korrekt. Discords Audit-Log sieht die Bot-Aktion.
+- Fehler werden als JSON mit `ok: false` und einem maschinenlesbaren `error` zurückgegeben. Häufige Codes: `tester_not_verified`, `tester_missing_close_role`, `tester_missing_ticket_role`, `no_ticket_selected`, `selected_ticket_no_longer_active`, `invalid_tier`, `evalpass_not_allowed_for_high_tier`.

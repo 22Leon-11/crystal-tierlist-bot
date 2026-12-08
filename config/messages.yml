@@ -1,0 +1,168 @@
+permissions:
+  missing: "**Missing Permissions** — You do not have the required permissions to use this command."
+errors:
+  invalidTier: "Tier does not exist. Please select a valid tier."
+  wrongChannel: "You can't use this command here."
+  invalidTicketRegion: "Invalid ticket region. Please use a valid region (EU, NA, AS, AU)."
+queue:
+  panelPing: "@here"
+  unavailable: "This queue is no longer available. Please use the current queue panel."
+  alreadyTesting: "You're already testing and cannot join a player queue."
+  waitlistRequired: "You need to join the {region} waitlist before entering this queue."
+  alreadyQueued: "You're already in the Queue!"
+  full: "The queue is full. Try again later!"
+  joined: "You've been added to the queue!"
+  leaveNotInQueue: "You're not in any queue!"
+  left: "You left the queue."
+  notTesting: "You are currently not testing in any queue!"
+  empty: "The queue is currently empty!"
+  startAlreadyQueued: "You're in a queue right now!"
+  startAlreadyTesting: "You're actively testing in a queue right now!"
+  channelNotFound: "Channel not found. Please contact Support if this is an error."
+waitlist:
+  verifyFirst: "Verify your Minecraft account first!"
+  ht1NoHigher: "You are HT1. Congrats, you can't get any higher; you may be added to a rank defense."
+  notInWaitlist: "You're not in any waitlist!"
+  left: "You have been removed from the waitlist."
+  added: "You have been added to the waitlist!"
+  invalidRegion: "Invalid region. Please select a valid region (EU, NA, AS, AU)."
+  preferredServerRequired: "Please enter your preferred server."
+  regionRoleRequired: "You need a region role (EU, NA, AS, or AU) before entering the waitlist."
+  multipleRegionRoles: "You have more than one region role. Please contact Support so your waitlist region is clear."
+verification:
+  alreadyVerified: "You already verified a Minecraft account. Contact Support if you changed your Username or have a problem."
+  ignSpaces: "Minecraft usernames cannot contain spaces. Please enter your Minecraft username without spaces."
+  invalidIgn: "Invalid Minecraft username. Please enter a valid Minecraft username."
+  success: "Your Minecraft account **{ign}** has been successfully verified! You can now click **Enter Waitlist**."
+cooldown:
+  active: "You are still on cooldown: {remaining}"
+  none: "You currently have no active cooldown."
+tickets:
+  alreadyHighOpen: "You already have a High Tier ticket open!"
+  highCreated: "Your High Tier ticket has been created: <#{channelId}>"
+  highCreateError: "Error creating high tier ticket channel: `{error}`"
+  addWrongChannel: "You can't use this command here!"
+  addSuccess: "<@{userId}> has been added to this ticket!"
+  addError: "Failed to add user: `{error}`"
+  removeSuccess: "<@{userId}> has been removed from this ticket!"
+  removeError: "Failed to remove user: `{error}`"
+  closeInFive: "Closing ticket in 5 seconds."
+  skipPlayer: "<@{playerId}> You've been skipped with no cooldown. You can rejoin the queue!"
+  skip: "You've been skipped with no cooldown. You can rejoin the queue!"
+  closing: "Closing in 5 seconds."
+  passSuccess: "Ticket renamed to `{channelName}`."
+  passError: "Failed to rename ticket: `{error}`"
+  createError: "Error creating ticket channel: `{error}`"
+  noRegion: "You can't close this ticket because no valid region is saved."
+  taggedPlayer: "<@{playerId}>"
+admin:
+  invalidRole: "Invalid role selected."
+  userNotFound: "User <@{userId}> was not found on this server."
+  roleNotFound: "Role \"{roleName}\" does not exist on this server."
+  botRoleTooLow: "My bot role is below the \"{roleName}\" role. Move my role higher in server settings."
+  done: "Done."
+  userMissingRole: "This user does not have this role!"
+  error: "Error: `{error}`"
+leave:
+  notInQueue: "You're not in any queue!"
+  success: "You left the queue."
+start:
+  needRegionRole: "You need a region role (EU, NA, AS, or AU) to start a queue."
+  multipleRegionRoles: "You have more than one region role. Please contact Support so your queue region is clear."
+stop:
+  noActiveSession: "You are not currently in any active tester session or queue!"
+skip:
+  completePlayer: "<@{playerId}> You've been skipped with no cooldown. You can rejoin the queue!"
+  complete: "You've been skipped with no cooldown. You can rejoin the queue!"
+commands:
+  uuid:
+    description: "Look up a Minecraft player's UUID"
+    username: "Minecraft username to look up"
+    invalidUsername: "Enter a valid Minecraft username (3–16 letters, numbers, or underscores)."
+    notFound: "I couldn't find that Minecraft username."
+    lookupFailed: "The Minecraft profile lookup is unavailable right now. Please try again later."
+  signups:
+    description: "Open or close signups and update the status panel"
+    status: "Choose whether signups are open or closed"
+    missingConfig: "Signup channel or role IDs are missing from the .env file."
+    invalidConfig: "The configured signup channel or signup roles could not be found in this server."
+    updated: "Signups are now **{status}** in <#{channelId}>."
+  staffonly:
+    description: "Set the minimum staff role that can write in this channel"
+    role: "Minimum role allowed to send messages"
+    missingRoleIds: "Role IDs for the staff hierarchy are incomplete in the .env file."
+    invalidRole: "The configured staff hierarchy role IDs could not be found in this server."
+    channelOnly: "Use this command in a text channel or thread."
+    updated: "Only **{role}** and higher can send messages in this channel."
+    failed: "I couldn't update this channel's permissions. Check that my role has Manage Channels and is above the staff roles."
+  add:
+    description: "Add a user to this ticket"
+    username: "The user to add to this ticket"
+  addtester:
+    description: "Add a Tester role to a user"
+    username: "The user who should receive the role"
+    role: "Select the tester role to add"
+  cdreset:
+    description: "Reset waitlist cooldown for a user"
+    username: "The user whose cooldown should be reset"
+  close:
+    description: "Complete test, assign rank, and close ticket"
+    tier: "Select earned tier (High Tier 1 to Low Tier 5)"
+  evalpass:
+    description: "Rename the evaluation ticket to a pass status"
+  highcdreset:
+    description: "Reset High Tier waitlist cooldown for a user"
+    username: "The user whose High Tier cooldown should be reset"
+  ignchange:
+    description: "Change a user's verified Minecraft IGN silently"
+    username: "The user whose IGN should be changed"
+    newIgn: "The new Minecraft IGN"
+  ignreset:
+    description: "Reset a user's verification so they can verify again"
+    username: "The user whose verification should be reset"
+  leave:
+    description: "Leave the current queue"
+  leavewaitlist:
+    description: "Leave the waitlist and remove your waitlist role"
+  next:
+    description: "Pull the first one in queue"
+  remove:
+    description: "Remove a user from this ticket"
+    username: "The user to remove from this ticket"
+  removetester:
+    description: "Remove a Tester role from a user"
+    username: "The user from whom the role should be removed"
+    role: "Select the tester role to remove"
+  skip:
+    description: "Close and delete this evaluation ticket"
+  start:
+    description: "Start the testing queue for your region role"
+  stop:
+    description: "Stop testing and leave the active tester list"
+modals:
+  joinWaitlistTitle: "Join Waitlist"
+  preferredServerLabel: "Preferred Server"
+  preferredServerPlaceholder: "e.g. vprac.net"
+choices:
+  usernameOption: "username"
+  roleOption: "role"
+  roles:
+    verified: "Verified Tester"
+    senior: "Senior Tester"
+    super: "Super Tester"
+  tiers:
+    ht1: "High Tier 1"
+    lt1: "Low Tier 1"
+    ht2: "High Tier 2"
+    lt2: "Low Tier 2"
+    ht3: "High Tier 3"
+    lt3: "Low Tier 3"
+    ht4: "High Tier 4"
+    lt4: "Low Tier 4"
+    ht5: "High Tier 5"
+    lt5: "Low Tier 5"
+unverify:
+  description: "Remove a user's Minecraft verification"
+  username: "The user to unverify"
+  success: "✅ <@{userId}> has been unverified. Their Minecraft link and waitlist access were cleared."
+  roleRemovalFailed: "❌ I could not remove the verification roles from <@{userId}>: `{error}`. No verification data was changed."

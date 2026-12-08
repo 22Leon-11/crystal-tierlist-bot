@@ -1,0 +1,88 @@
+queue:
+  title: "Tester(s) Available!"
+  refresh: "🔄 The queue updates every 1 minute.\n"
+  leaveInstruction: "Use </leave:{commandId}> if you wish to be removed from the waitlist or queue.\n\n"
+  leaveInstructionFallback: "Use `/leave` if you want to leave the waitlist or queue.\n\n"
+  queueHeading: "**Queue:**\n"
+  queueEmpty: "*The queue is empty*"
+  testersEmpty: "1."
+  activeTestersHeading: "**Active Testers:**\n"
+  joinButton: "Join Queue"
+uuid:
+  title: "Minecraft UUID Lookup"
+  usernameField: "Username"
+  uuidField: "UUID"
+  shortUuidField: "Shortened UUID"
+  shortUuidFooter: "Shortened UUID has no dashes. Click a value to copy it."
+signups:
+  openTitle: "Sign Ups Opened"
+  openDescription: |-
+    You can now Sign Up for the Tourney
+
+    Sign Ups opened by: <@{userId}>
+  closedTitle: "Sign Ups closed"
+  closedDescription: |-
+    You can no Longer Sign Up for the Tourney
+
+    Sign Ups closed by: <@{userId}>
+closed:
+  author: "[1.21.11+] Crystal Tierlist"
+  title: "No Testers Online"
+  description: |-
+    No testers for your region are available at this time.
+    You will be pinged when a tester is available.
+    Check back later!
+
+    Last testing session: {timestamp}
+waitlistPanel:
+  title: "📝 Evaluation Testing Waitlist"
+  description: |-
+    Upon applying, you will be added to a waitlist channel.
+    Here you will be pinged when a tester of your region is available.
+    If you are HT3 or higher, a high ticket will be created.
+
+    • Region should be the region of the server you wish to test on
+
+    • Username should be the name of the account you will be testing on
+
+    🛑 **Failure to provide authentic information will result in a denied test.**
+  verifyButton: "Verify Account"
+  waitlistButton: "Enter Waitlist"
+  cooldownButton: "View Cooldown"
+results:
+  author: "{ign}'s Test Results 🏆"
+  testerField: "Tester"
+  regionField: "Region"
+  usernameField: "Username"
+  previousTierField: "Previous Tier"
+  rankEarnedField: "Rank Earned"
+verification:
+  title: "Account Verification"
+  description: "Connect to the Minecraft server below and run the command shown to link your Minecraft account to Discord."
+  serverLabel: "Minecraft Server Address"
+  serverValue: "vprac.net"
+  commandTemplate: "/verify {code}"
+  commandLabel: "Command to enter in Minecraft chat"
+  expirationLabel: "Code expiration"
+highTierTicket:
+  title: "High Tier Evaluation Ticket"
+  usernameField: "Username"
+  regionField: "Region"
+  currentTierField: "Current Tier"
+evaluationTicket:
+  title: "⚔️ Evaluation Testing Ticket"
+  usernameField: "Username"
+  regionField: "Region"
+  serverField: "Server"
+  previousTierField: "Previous Tier"
+  testerField: "Tester"
+
+verificationSuccess:
+  title: "Minecraft account verified"
+  description: "Your Minecraft account is now linked to your Discord account."
+  discordIdField: "Discord ID"
+  discordNameField: "Discord name"
+  minecraftNameField: "Minecraft name"
+  statusField: "Status"
+  verifiedStatus: "✅ Verified"
+  verifiedAtField: "Verified at"
