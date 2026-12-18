@@ -12,6 +12,15 @@ client.on('interactionCreate', async interaction => {
     // Each server profile registers its own handler; ignore interactions from other guilds.
     if (interaction.guildId !== GUILD_ID) return;
 
+    if (interaction.isStringSelectMenu() && interaction.customId === 'support_panel_category') {
+        const category = embeds.supportPanel.categories[interaction.values[0]];
+        if (!category) return;
+        return interaction.reply({
+            content: format(embeds.supportPanel.selected, { category }),
+            flags: MessageFlags.Ephemeral
+        });
+    }
+
     // ==========================================
     // 1. BUTTON INTERACTIONS
     // ==========================================

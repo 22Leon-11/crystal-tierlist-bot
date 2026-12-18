@@ -152,6 +152,28 @@ async function initWaitlistPanel(profile) {
     }
 }
 
+async function initSupportPanel(profile) {
+    const { name, config, db, saveData } = profile;
+    if (!config.SUPPORT_PANEL_CHANNEL_ID) return;
+    try {
+        const channel = await client.channels.fetch(config.SUPPORT_PANEL_CHANNEL_ID);
+        if (!channel?.messages || channel.guildId !== config.GUILD_ID) {
+            console.error(`[${name}] Support panel channel was not found in this server.`);
+            return;
+        }
+        const { renderSupportPanel } = require('./utils/supportPanel');
+        const panel = renderSupportPanel(embeds.supportPanel);
+        const existing = db.supportPanelMessageId
+            ? await channel.messages.fetch(db.supportPanelMessageId).catch(() => null)
+            : null;
+        const message = existing ? await existing.edit(panel) : await channel.send(panel);
+        db.supportPanelMessageId = message.id;
+        saveData();
+    } catch (error) {
+        console.error(`[${name}] Failed to initialize support panel:`, error.message);
+    }
+}
+
 async function recoverQueuePanels(profile) {
     const { name, config, db, saveData, queues, renderers } = profile;
     const guild = await client.guilds.fetch(config.GUILD_ID).catch(() => null);
@@ -209,6 +231,7 @@ client.once('ready', async () => {
         await registerCommands(profile);
         await recoverQueuePanels(profile);
         await initWaitlistPanel(profile);
+        await initSupportPanel(profile);
     }
 
     verificationApi = createVerificationApi({

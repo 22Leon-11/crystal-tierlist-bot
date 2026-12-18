@@ -114,3 +114,14 @@ alreadyVerified:
   uuidField: "UUID"
   uuidUnavailable: "Unavailable"
   changeNameButton: "Change Name"
+
+supportPanel:
+  title: "Support"
+  description: "Choose a support category below."
+  placeholder: "Select a support category"
+  selected: "Selected category: {category}"
+  categories:
+    general: "General Support"
+    report: "Report Player"
+    change: "Change User"
+    partnership: "Partnership"
