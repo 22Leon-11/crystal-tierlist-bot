@@ -1,5 +1,6 @@
 const { messages, embeds, format } = require('../config/texts');
 const { SlashCommandBuilder } = require('discord.js');
+const { ticketMemberResponse } = require('../utils/ticketMemberResponse');
 
 const addCommand = new SlashCommandBuilder()
     .setName('add')
@@ -45,7 +46,7 @@ async function execute(context) {
             });
 
             return interaction.reply({
-                content: format(messages.tickets.addSuccess, { userId: targetUser.id })
+                embeds: [ticketMemberResponse(interaction, embeds.ticketMemberAdded, targetUser.id)]
             });
         } catch (err) {
             console.error('Failed to add user to ticket:', err);

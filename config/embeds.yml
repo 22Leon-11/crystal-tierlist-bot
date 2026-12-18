@@ -88,6 +88,13 @@ ticketWelcome:
   commencedTitle: "Test Commenced"
   commencedDescription: "<@{playerId}> will be tested by <@{testerId}>"
 
+ticketMemberAdded:
+  title: "Added User to Ticket"
+  description: "Successfully added <@{userId}> to the ticket!"
+ticketMemberRemoved:
+  title: "Removed User from Ticket"
+  description: "Successfully removed <@{userId}> from the ticket!"
+
 verificationSuccess:
   title: "Minecraft account verified"
   description: "Your Minecraft account is now linked to your Discord account."

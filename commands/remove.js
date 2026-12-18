@@ -1,5 +1,6 @@
 const { messages, embeds, format } = require('../config/texts');
 const { SlashCommandBuilder } = require('discord.js');
+const { ticketMemberResponse } = require('../utils/ticketMemberResponse');
 
 const removeCommand = new SlashCommandBuilder()
     .setName('remove')
@@ -35,7 +36,7 @@ async function execute(context) {
             await currentChannel.permissionOverwrites.delete(targetUser.id);
 
             return interaction.reply({
-                content: format(messages.tickets.removeSuccess, { userId: targetUser.id })
+                embeds: [ticketMemberResponse(interaction, embeds.ticketMemberRemoved, targetUser.id)]
             });
         } catch (err) {
             console.error('Failed to remove user from ticket:', err);
