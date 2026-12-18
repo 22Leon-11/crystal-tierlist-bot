@@ -108,6 +108,7 @@ verificationSuccess:
 alreadyVerified:
   title: "Already Verified"
   description: "Your Minecraft account is already linked. Click the button below to contact support if you want to change your name."
+  noSupportDescription: "Your Minecraft account is already linked. Please contact server support if you want to change your name."
   usernameField: "Linked Username"
   discordField: "Discord User"
   uuidField: "UUID"

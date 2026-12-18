@@ -91,6 +91,7 @@ client.on('interactionCreate', async interaction => {
                     ign: db.verifiedUsers[userId].ign,
                     userId,
                     guildId: interaction.guildId,
+                    guild: interaction.guild,
                     supportChannelId: context.SUPPORT_CHANNEL_ID,
                     text: embeds.alreadyVerified
                 });
