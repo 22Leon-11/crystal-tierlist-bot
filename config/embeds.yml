@@ -104,3 +104,12 @@ verificationSuccess:
   statusField: "Status"
   verifiedStatus: "✅ Verified"
   verifiedAtField: "Verified at"
+
+alreadyVerified:
+  title: "Already Verified"
+  description: "Your Minecraft account is already linked. Click the button below to contact support if you want to change your name."
+  usernameField: "Linked Username"
+  discordField: "Discord User"
+  uuidField: "UUID"
+  uuidUnavailable: "Unavailable"
+  changeNameButton: "Change Name"
