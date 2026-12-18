@@ -1,6 +1,7 @@
 const { messages, embeds, format } = require('../config/texts');
 const { SlashCommandBuilder } = require('discord.js');
 const { sendTicketWelcome } = require('../utils/ticketWelcome');
+const { ticketName } = require('../utils/ticketNames');
 
 const nextCommand = new SlashCommandBuilder()
     .setName('next')
@@ -111,7 +112,7 @@ async function execute(context) {
             }
 
             const ticketChannel = await interaction.guild.channels.create({
-                name: channelName,
+                name: ticketName(channelName),
                 type: ChannelType.GuildText,
                 parent: parentCategory || undefined,
                 permissionOverwrites: permissionOverwrites

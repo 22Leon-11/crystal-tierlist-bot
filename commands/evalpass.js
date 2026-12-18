@@ -1,5 +1,6 @@
 const { messages, embeds, format } = require('../config/texts');
 const { SlashCommandBuilder } = require('discord.js');
+const { ticketName } = require('../utils/ticketNames');
 
 const evalPassCommand = new SlashCommandBuilder()
     .setName('evalpass')
@@ -32,7 +33,7 @@ async function execute(context) {
         const region = (ticketInfo.region || 'eu').toLowerCase();
 
         const cleanStr = str => str.toLowerCase().replace(/[^a-z0-9_-]/g, '');
-        const newChannelName = `${cleanStr(playerIgn)}-evalpass-${cleanStr(region)}`;
+        const newChannelName = ticketName(`${cleanStr(playerIgn)}-evalpass-${cleanStr(region)}`);
 
         try {
             await currentChannel.setName(newChannelName);

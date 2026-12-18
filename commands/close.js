@@ -1,5 +1,6 @@
 const { messages, embeds, format } = require('../config/texts');
 const { SlashCommandBuilder, MessageFlags } = require('discord.js');
+const { ticketName } = require('../utils/ticketNames');
 
 const closeCommand = new SlashCommandBuilder()
     .setName('close')
@@ -196,6 +197,7 @@ async function addResultReactions(message, emojis) {
 }
 
 function scheduleTicketDeletion(channel, guild, db, saveData, reason) {
+    channel.setName(ticketName(channel.name, true)).catch(() => {});
     setTimeout(async () => {
         try {
             if (db.activeTickets[channel.id]) {
