@@ -46,6 +46,8 @@ Die Antwort enthält `selected` und ein kompaktes `player`-Objekt mit Minecraft-
 
 Der API-Handler prüft Verifizierung, ausgewähltes Ticket und dieselbe Close-Rolle wie `/close`. Danach ruft er den bestehenden `/close`-Command-Handler mit dem verifizierten Tester als Ausführer auf. Die normalen Rollen-, Rank-, Ergebnis- und Cooldown-Aktionen laufen dadurch wie beim Discord-Command; das Ticket wird nach fünf Sekunden gelöscht.
 
+Für **Test Discontinued** sende `"tierEarned": "discontinued"`. Das Ticket wird nach fünf Sekunden gelöscht. Es werden kein Ergebnis, kein neuer Rang und kein Cooldown gespeichert oder gepostet.
+
 ### `/tiertest passeval`
 
 `POST /api/<profil>/tiertest/passeval`
@@ -55,16 +57,6 @@ Der API-Handler prüft Verifizierung, ausgewähltes Ticket und dieselbe Close-Ro
 ```
 
 Ruft den bestehenden `/evalpass`-Handler auf. Die Aktion ist für High-Tier-Tickets gesperrt.
-
-### `/tiertest skip`
-
-`POST /api/<profil>/tiertest/skip`
-
-```json
-{ "testerUsername": "TesterName" }
-```
-
-Ruft den bestehenden `/skip`-Handler auf und löscht das Ticket nach fünf Sekunden.
 
 ### `/tiertest deselect`
 
@@ -107,7 +99,7 @@ Ruft dieselbe Queue-/Ticket-Logik wie `/next` auf: Der nächste Spieler wird aus
 - Auf Minecraft-Seite braucht der Spieler `vprac.tiertest` (standardmäßig nur Operatoren; per LuckPerms gezielt vergeben).
 - Wenn ein Tester in beiden Profilen aktiv ist, muss er im Spiel zuerst `/tiertest selecttierlist crystal` oder `/tiertest selecttierlist mace` setzen.
 - Tickets werden nur für den Tester angeboten, dessen Discord-ID in `activeTickets[ticketId].testerId` gespeichert ist.
-- Die API prüft für Close, Evalpass und Skip die vorhandenen Rollenregeln der jeweiligen Discord-Commands.
+- Die API prüft für Close und Evalpass die vorhandenen Rollenregeln der jeweiligen Discord-Commands.
 - `/tiertest next` und Queue open/close verlangen zusätzlich die konfigurierte Start-/Queue-Rolle und eine passende Region-Rolle.
 - Discord Slash Commands lassen sich nicht durch einen API-Request so ausführen, als hätte der Tester selbst auf Discord geklickt. Stattdessen ruft der Bot intern dieselbe Command-Logik auf; Tester-ID und Tester-Erwähnung bleiben korrekt. Discords Audit-Log sieht die Bot-Aktion.
 - Fehler werden als JSON mit `ok: false` und einem maschinenlesbaren `error` zurückgegeben. Häufige Codes: `tester_not_verified`, `tester_missing_close_role`, `tester_missing_ticket_role`, `tester_missing_start_role`, `tester_missing_region_role`, `tester_queue_not_open`, `queue_empty`, `no_ticket_selected`, `selected_ticket_no_longer_active`, `invalid_tier`, `evalpass_not_allowed_for_high_tier`.

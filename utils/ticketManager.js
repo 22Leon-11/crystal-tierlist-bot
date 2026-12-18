@@ -144,8 +144,11 @@ async function deselectTicket(profile, client, testerUsername) {
 
 function getTicketOptions(profile) {
     return {
-        tiers: profile.config.TIERS.map(tier => ({ value: tier.value, name: tier.name })),
-        actions: ['select', 'close', 'passeval', 'deselect', 'skip', 'next', 'queue open', 'queue close']
+        tiers: [
+            ...profile.config.TIERS.map(tier => ({ value: tier.value, name: tier.name })),
+            { value: 'discontinued', name: 'Test Discontinued' }
+        ],
+        actions: ['select', 'close', 'passeval', 'deselect', 'next', 'queue open', 'queue close']
     };
 }
 
@@ -370,7 +373,9 @@ async function runSelectedAction(profile, client, testerUsername, action, tierVa
     let commandName;
     let tier = null;
     if (action === 'close') {
-        tier = profile.config.TIERS.find(item =>
+        tier = ['discontinued', 'test discontinued'].includes(String(tierValue || '').trim().toLowerCase())
+            ? { value: 'discontinued', name: 'Test Discontinued' }
+            : profile.config.TIERS.find(item =>
             item.value.toLowerCase() === String(tierValue || '').toLowerCase()
             || item.name.toLowerCase() === String(tierValue || '').toLowerCase()
             || item.value.toLowerCase() === String(tierValue || '').replace(/[^a-z0-9]/gi, '').toLowerCase());
@@ -385,11 +390,6 @@ async function runSelectedAction(profile, client, testerUsername, action, tierVa
             return { error: 'tester_missing_ticket_role', status: 403 };
         }
         commandName = 'evalpass';
-    } else if (action === 'skip') {
-        if (!profile.config.TICKET_STAFF_ROLES.some(roleId => tester.member.roles.cache.has(roleId))) {
-            return { error: 'tester_missing_ticket_role', status: 403 };
-        }
-        commandName = 'skip';
     } else {
         return { error: 'unknown_ticket_action', status: 404 };
     }
@@ -426,7 +426,7 @@ async function runSelectedAction(profile, client, testerUsername, action, tierVa
         return { error: 'discord_action_failed', status: 500 };
     }
 
-    if (action === 'close' || action === 'skip') selections.delete(tester.discordUserId);
+    if (action === 'close') selections.delete(tester.discordUserId);
     return {
         action,
         commandName,
@@ -434,7 +434,7 @@ async function runSelectedAction(profile, client, testerUsername, action, tierVa
         testerUsername: tester.verified.ign,
         ticket: ticketDetails(profile, ticketId, info, channel),
         tier: tier ? { value: tier.value, name: tier.name } : null,
-        status: action === 'close' || action === 'skip' ? 'closing' : 'completed',
+        status: action === 'close' ? 'closing' : 'completed',
         discordReply: commandReply
     };
 }

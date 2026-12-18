@@ -19,7 +19,8 @@ const closeCommand = new SlashCommandBuilder()
                 { name: messages.choices.tiers.ht4, value: 'ht4' },
                 { name: messages.choices.tiers.lt4, value: 'lt4' },
                 { name: messages.choices.tiers.ht5, value: 'ht5' },
-                { name: messages.choices.tiers.lt5, value: 'lt5' }
+                { name: messages.choices.tiers.lt5, value: 'lt5' },
+                { name: messages.choices.tiers.discontinued, value: 'discontinued' }
             )
     );
 
@@ -48,6 +49,11 @@ async function execute(context) {
         }
 
         const tierKey = interaction.options.getString('tier');
+        if (tierKey === 'discontinued') {
+            await interaction.reply({ content: messages.tickets.closeInFive, flags: MessageFlags.Ephemeral });
+            scheduleTicketDeletion(currentChannel, interaction.guild, db, saveData, 'Test discontinued via /close');
+            return;
+        }
         const selectedRegion = ticketInfo.region || db.waitlistUsers[ticketInfo.playerId]?.region;
         if (!selectedRegion || !['EU', 'NA', 'AS', 'AU'].includes(selectedRegion)) {
             return interaction.reply({
@@ -177,26 +183,28 @@ async function execute(context) {
             }).catch(e => console.error('Error sending permanent result embed:', e));
         }
 
-        setTimeout(async () => {
-            try {
-                if (db.activeTickets[currentChannel.id]) {
-                    delete db.activeTickets[currentChannel.id];
-                    saveData();
-                }
-                const ch = await interaction.guild.channels.fetch(currentChannel.id).catch(() => null);
-                if (ch) {
-                    await ch.delete('Ticket closed via /close').catch(err => console.error('Channel delete error:', err));
-                }
-            } catch (err) {
-                console.error('Failed to delete ticket channel:', err);
-            }
-        }, 5000);
+        scheduleTicketDeletion(currentChannel, interaction.guild, db, saveData, 'Ticket closed via /close');
 
         return;
     }
 
     // --- /cdreset COMMAND ---
     }
+}
+
+function scheduleTicketDeletion(channel, guild, db, saveData, reason) {
+    setTimeout(async () => {
+        try {
+            if (db.activeTickets[channel.id]) {
+                delete db.activeTickets[channel.id];
+                saveData();
+            }
+            const ticket = await guild.channels.fetch(channel.id).catch(() => null);
+            if (ticket) await ticket.delete(reason);
+        } catch (error) {
+            console.error('Failed to delete ticket channel:', error);
+        }
+    }, 5000);
 }
 
 function toShortTier(tier) {

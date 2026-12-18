@@ -47,9 +47,6 @@ tickets:
   removeSuccess: "<@{userId}> has been removed from this ticket!"
   removeError: "Failed to remove user: `{error}`"
   closeInFive: "Closing ticket in 5 seconds."
-  skipPlayer: "<@{playerId}> You've been skipped with no cooldown. You can rejoin the queue!"
-  skip: "You've been skipped with no cooldown. You can rejoin the queue!"
-  closing: "Closing in 5 seconds."
   passSuccess: "Ticket renamed to `{channelName}`."
   passError: "Failed to rename ticket: `{error}`"
   createError: "Error creating ticket channel: `{error}`"
@@ -71,9 +68,6 @@ start:
   multipleRegionRoles: "You have more than one region role. Please contact Support so your queue region is clear."
 stop:
   noActiveSession: "You are not currently in any active tester session or queue!"
-skip:
-  completePlayer: "<@{playerId}> You've been skipped with no cooldown. You can rejoin the queue!"
-  complete: "You've been skipped with no cooldown. You can rejoin the queue!"
 commands:
   uuid:
     description: "Look up a Minecraft player's UUID"
@@ -133,8 +127,6 @@ commands:
     description: "Remove a Tester role from a user"
     username: "The user from whom the role should be removed"
     role: "Select the tester role to remove"
-  skip:
-    description: "Close and delete this evaluation ticket"
   start:
     description: "Start the testing queue for your region role"
   stop:
@@ -151,6 +143,7 @@ choices:
     senior: "Senior Tester"
     super: "Super Tester"
   tiers:
+    discontinued: "Test Discontinued"
     ht1: "High Tier 1"
     lt1: "Low Tier 1"
     ht2: "High Tier 2"

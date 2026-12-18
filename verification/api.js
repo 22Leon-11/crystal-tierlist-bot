@@ -20,7 +20,7 @@ function createVerificationApi({ client, profiles, token, port: configuredPort }
     const server = http.createServer(async (request, response) => {
         response.setHeader('Content-Type', 'application/json; charset=utf-8');
         const url = new URL(request.url, 'http://localhost');
-        const route = /^\/api\/(?:([a-z0-9_-]+)\/)?(verify|recent-tests|queue(?:\/join|\/leave)?|tiertest\/(?:tickets|options|select|deselect|close|passeval|skip|next|queue\/(?:open|close)))$/i.exec(url.pathname);
+        const route = /^\/api\/(?:([a-z0-9_-]+)\/)?(verify|recent-tests|queue(?:\/join|\/leave)?|tiertest\/(?:tickets|options|select|deselect|close|passeval|next|queue\/(?:open|close)))$/i.exec(url.pathname);
         const legacyAction = request.method === 'POST' && url.pathname === '/verify'
             ? 'verify'
             : request.method === 'GET' && url.pathname === '/recent-tests'
@@ -56,7 +56,7 @@ function createVerificationApi({ client, profiles, token, port: configuredPort }
                     result = await ticketManager.listTesterTickets(profile, client, testerUsername);
                 } else if (request.method === 'POST' && [
                     'tiertest/select', 'tiertest/deselect', 'tiertest/close',
-                    'tiertest/passeval', 'tiertest/skip', 'tiertest/next',
+                    'tiertest/passeval', 'tiertest/next',
                     'tiertest/queue/open', 'tiertest/queue/close'
                 ].includes(action)) {
                     const body = await readJson(request);
