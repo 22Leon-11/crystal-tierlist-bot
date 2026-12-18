@@ -47,6 +47,7 @@ tickets:
   removeSuccess: "<@{userId}> has been removed from this ticket!"
   removeError: "Failed to remove user: `{error}`"
   closeInFive: "Closing ticket in 5 seconds."
+  resultSendFailed: "I couldn't send the result to this ticket. The ticket is still open and the result was not saved."
   passSuccess: "Ticket renamed to `{channelName}`."
   passError: "Failed to rename ticket: `{error}`"
   createError: "Error creating ticket channel: `{error}`"

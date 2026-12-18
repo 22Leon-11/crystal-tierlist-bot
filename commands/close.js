@@ -95,6 +95,33 @@ async function execute(context) {
 
         const rankEarned = tierObj.name;
         const playerWaitlistForProfile = db.waitlistUsers[playerId];
+        const resultsEmbed = buildTestResultsEmbed({
+            playerIgn,
+            playerId,
+            testerMention: `<@${testerId}>`,
+            region: selectedRegion,
+            playerServer: playerWaitlistForProfile?.preferredServer || 'Unknown',
+            previousRank,
+            rankEarned,
+            playerAvatarUrl
+        });
+        const emojisToReact = ['👑', '🥳', '😱', '😭', '😂', '💀'];
+
+        let ticketResult;
+        try {
+            ticketResult = await currentChannel.send({
+                content: `<@${playerId}>`,
+                embeds: [resultsEmbed]
+            });
+        } catch (error) {
+            console.error('Error sending ticket result embed:', error);
+            if (interaction.editReply) {
+                return interaction.editReply({ content: messages.tickets.resultSendFailed });
+            }
+            throw error;
+        }
+        addResultReactions(ticketResult, emojisToReact);
+
         const userProfile = db.users[playerId] || {
             userId: String(playerId),
             minecraftUsername: playerIgn === 'Unknown' ? null : playerIgn,
@@ -143,44 +170,14 @@ async function execute(context) {
             await playerMember.roles.add(tierObj.id).catch(() => {});
         }
 
-        const playerWaitlist = db.waitlistUsers[playerId];
-        const playerServer = playerWaitlist ? playerWaitlist.preferredServer : 'Unknown';
-
-        const resultsEmbed = buildTestResultsEmbed({
-            playerIgn: playerIgn,
-            playerId: playerId,
-            testerMention: `<@${testerId}>`,
-            region: selectedRegion,
-            playerServer: playerServer,
-            previousRank: previousRank,
-            rankEarned: rankEarned,
-            playerAvatarUrl: playerAvatarUrl
-        });
-
-        // Exact reactions requested: crown, party_face, scream, sob, joy, skull
-        const emojisToReact = ['👑', '🥳', '😱', '😭', '😂', '💀'];
-
-        // 1. Send in current ticket
-        currentChannel.send({
-            content: `<@${playerId}>`,
-            embeds: [resultsEmbed]
-        }).then(async (msg) => {
-            for (const emoji of emojisToReact) {
-                await msg.react(emoji).catch(() => {});
-            }
-        }).catch(e => console.error('Error sending ticket result embed:', e));
-
-        // 2. Send in permanent results channel
+        // Send the same result to the permanent results channel.
         const permChannel = interaction.guild.channels.cache.get(RESULTS_CHANNEL_ID);
         if (permChannel) {
             permChannel.send({
                 content: `<@${playerId}>`,
                 embeds: [resultsEmbed]
-            }).then(async (msg) => {
-                for (const emoji of emojisToReact) {
-                    await msg.react(emoji).catch(() => {});
-                }
-            }).catch(e => console.error('Error sending permanent result embed:', e));
+            }).then(msg => addResultReactions(msg, emojisToReact))
+                .catch(e => console.error('Error sending permanent result embed:', e));
         }
 
         scheduleTicketDeletion(currentChannel, interaction.guild, db, saveData, 'Ticket closed via /close');
@@ -189,6 +186,12 @@ async function execute(context) {
     }
 
     // --- /cdreset COMMAND ---
+    }
+}
+
+async function addResultReactions(message, emojis) {
+    for (const emoji of emojis) {
+        await message.react(emoji).catch(() => {});
     }
 }
 
