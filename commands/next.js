@@ -1,5 +1,6 @@
 const { messages, embeds, format } = require('../config/texts');
 const { SlashCommandBuilder } = require('discord.js');
+const { sendTicketWelcome } = require('../utils/ticketWelcome');
 
 const nextCommand = new SlashCommandBuilder()
     .setName('next')
@@ -123,21 +124,15 @@ async function execute(context) {
             };
             saveData();
 
-            const ticketEmbed = new EmbedBuilder()
-                .setTitle(embeds.evaluationTicket.title)
-                .setColor(0x3B82F6)
-                .addFields(
-                    { name: embeds.evaluationTicket.usernameField, value: `${playerIgn} (<@${pulledUserId}>)`, inline: true },
-                    { name: embeds.evaluationTicket.regionField, value: `${playerRegion}`, inline: true },
-                    { name: embeds.evaluationTicket.serverField, value: `${playerServer}`, inline: true },
-                    { name: embeds.evaluationTicket.previousTierField, value: `${previousTier}`, inline: true },
-                    { name: embeds.evaluationTicket.testerField, value: `<@${userId}>`, inline: true }
-                )
-                .setTimestamp();
-
-            await ticketChannel.send({
-                content: `<@${pulledUserId}> <@${userId}>`,
-                embeds: [ticketEmbed]
+            const playerMember = await interaction.guild.members.fetch(pulledUserId).catch(() => null);
+            await sendTicketWelcome(ticketChannel, {
+                playerId: pulledUserId,
+                playerMember,
+                username: playerIgn,
+                region: playerRegion,
+                server: playerServer,
+                previousRank: previousTier,
+                testerId: userId
             });
 
             await interaction.deferReply({ ephemeral: true });

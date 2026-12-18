@@ -76,6 +76,17 @@ evaluationTicket:
   serverField: "Server"
   previousTierField: "Previous Tier"
   testerField: "Tester"
+ticketWelcome:
+  author: "{displayName}'s Information"
+  mentions: "<@{playerId}> <@{testerId}>"
+  description: |-
+    User: <@{playerId}>
+    Region: {region}
+    Server: {server}
+    Username: {username}
+    Previous Rank: {previousRank}
+  commencedTitle: "Test Commenced"
+  commencedDescription: "<@{playerId}> will be tested by <@{testerId}>"
 
 verificationSuccess:
   title: "Minecraft account verified"

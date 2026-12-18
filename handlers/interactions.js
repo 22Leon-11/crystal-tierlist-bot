@@ -1,6 +1,7 @@
 const { commands } = require('../commands');
 const path = require('path');
 const { MessageFlags } = require('discord.js');
+const { sendTicketWelcome } = require('../utils/ticketWelcome');
 module.exports = function registerInteractionHandlers(context) {
     const crypto = require('crypto');
     const { client, queues, db, saveData, messages, embeds, format, renderQueueEmbed, renderClosedEmbed, renderWaitlistPanel, buildTestResultsEmbed, getFormattedTimestamp, formatCooldownRemaining, replyMissingPermissions, GUILD_ID, WAITLIST_PANEL_CHANNEL_ID, RESULTS_CHANNEL_ID, TICKET_PARENT_ID, STAFF_ROLE_IDS, START_BASE_ROLES, TICKET_STAFF_ROLES, CLOSE_ALLOWED_ROLES, IGN_CHANGE_ROLE_ID, IGN_RESET_ROLE_ID, CD_RESET_ROLE_ID, HIGH_CD_RESET_ROLE_ID, HT1_ROLE_ID, REGION_ROLES, WAITLIST_REGION_ROLES, ALL_WAITLIST_ROLES, HIGH_TIER_ROLE_IDS, HIGH_TIER_TICKET_ROLES, TIERS, ALL_TIER_ROLE_IDS, REGION_CHANNELS, ROLES, EmbedBuilder, AttachmentBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ModalBuilder, TextInputBuilder, TextInputStyle, ChannelType, PermissionFlagsBits } = context;
@@ -271,19 +272,13 @@ client.on('interactionCreate', async interaction => {
 
                     const verifiedIgn = db.verifiedUsers[userId] ? db.verifiedUsers[userId].ign : interaction.user.username;
 
-                    const highTicketEmbed = new EmbedBuilder()
-                        .setTitle(embeds.highTierTicket.title)
-                        .setColor(0x3B82F6)
-                        .addFields(
-                            { name: embeds.highTierTicket.usernameField, value: `${verifiedIgn} (<@${userId}>)`, inline: true },
-                            { name: embeds.highTierTicket.regionField, value: `${detectedRegion}`, inline: true },
-                            { name: embeds.highTierTicket.currentTierField, value: `${currentTierName}`, inline: true }
-                        )
-                        .setTimestamp();
-
-                    await ticketChannel.send({
-                        content: `<@${userId}>`,
-                        embeds: [highTicketEmbed]
+                    await sendTicketWelcome(ticketChannel, {
+                        playerId: userId,
+                        playerMember: interaction.member,
+                        username: verifiedIgn,
+                        region: detectedRegion,
+                        server: db.waitlistUsers[userId]?.preferredServer,
+                        previousRank: currentTierName
                     });
 
                     return interaction.editReply({
