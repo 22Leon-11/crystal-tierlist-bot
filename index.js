@@ -154,9 +154,10 @@ async function initWaitlistPanel(profile) {
 
 async function initSupportPanel(profile) {
     const { name, config, db, saveData } = profile;
-    if (!config.SUPPORT_PANEL_CHANNEL_ID) return;
+    const panelChannelId = config.SUPPORT_PANEL_CHANNEL_ID || config.SUPPORT_CHANNEL_ID || config.WAITLIST_PANEL_CHANNEL_ID;
+    if (!panelChannelId) return;
     try {
-        const channel = await client.channels.fetch(config.SUPPORT_PANEL_CHANNEL_ID);
+        const channel = await client.channels.fetch(panelChannelId);
         if (!channel?.messages || channel.guildId !== config.GUILD_ID) {
             console.error(`[${name}] Support panel channel was not found in this server.`);
             return;
