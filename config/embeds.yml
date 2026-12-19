@@ -120,8 +120,17 @@ supportPanel:
   description: "Choose a support category below."
   placeholder: "Select a support category"
   selected: "Selected category: {category}"
+  created: "Your ticket has been created: <#{channelId}>"
+  missingCategory: "This support category has not been configured yet."
   categories:
     general: "General Support"
     report: "Report Player"
     change: "Change User"
     partnership: "Partnership"
+
+supportTicket:
+  title: "Support Ticket"
+  closed: "Ticket closed."
+  exempt: "This ticket is exempt from automatic closing."
+  elevated: "Ticket moved to the top of its category."
+  lowered: "Ticket moved to the bottom of its category."

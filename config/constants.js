@@ -75,6 +75,12 @@ function loadConstants(env) {
         SIGNUPS_CHANNEL_ID: optional('SIGNUPS_CHANNEL_ID'),
         SUPPORT_CHANNEL_ID: optional('SUPPORT_CHANNEL_ID'),
         SUPPORT_PANEL_CHANNEL_ID: optional('SUPPORT_PANEL_CHANNEL_ID'),
+        SUPPORT_CATEGORIES: {
+            general: optional('SUPPORT_GENERAL_CATEGORY_ID'),
+            report: optional('SUPPORT_REPORT_CATEGORY_ID'),
+            change: optional('SUPPORT_CHANGE_CATEGORY_ID'),
+            partnership: optional('SUPPORT_PARTNERSHIP_CATEGORY_ID')
+        },
         SIGNUP_BLACKLIST_ROLE_ID: optional('SIGNUP_BLACKLIST_ROLE_ID'),
         OVERSEER_ROLE_ID: optional('OVERSEER_ROLE_ID'),
         // Can be overridden per .env.<profile> when Crystal and Mace use different guild roles.

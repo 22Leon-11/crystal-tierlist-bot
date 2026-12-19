@@ -54,7 +54,7 @@ const {
 } = require('discord.js');
 
 const client = new Client({
-    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers]
+    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildMessages]
 });
 const activeProfiles = profiles.map(profile => createProfileRuntime(profile));
 let verificationApi;
@@ -113,6 +113,7 @@ function createProfileRuntime(profile) {
         ChannelType, PermissionFlagsBits
     };
     require('./handlers/interactions')(context);
+    require('./utils/supportTickets').startSupportActivity({ client, config, db, saveData });
     return { ...profile, db, dataFile, saveData, queues, context, renderers };
 }
 

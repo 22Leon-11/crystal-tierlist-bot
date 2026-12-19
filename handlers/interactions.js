@@ -4,6 +4,7 @@ const { MessageFlags } = require('discord.js');
 const { sendTicketWelcome } = require('../utils/ticketWelcome');
 const { ticketName } = require('../utils/ticketNames');
 const { buildAlreadyVerifiedReply } = require('../utils/alreadyVerified');
+const { createSupportTicket } = require('../utils/supportTickets');
 module.exports = function registerInteractionHandlers(context) {
     const crypto = require('crypto');
     const { client, queues, db, saveData, messages, embeds, format, renderQueueEmbed, renderClosedEmbed, renderWaitlistPanel, buildTestResultsEmbed, getFormattedTimestamp, formatCooldownRemaining, replyMissingPermissions, GUILD_ID, WAITLIST_PANEL_CHANNEL_ID, RESULTS_CHANNEL_ID, TICKET_PARENT_ID, STAFF_ROLE_IDS, START_BASE_ROLES, TICKET_STAFF_ROLES, CLOSE_ALLOWED_ROLES, IGN_CHANGE_ROLE_ID, IGN_RESET_ROLE_ID, CD_RESET_ROLE_ID, HIGH_CD_RESET_ROLE_ID, HT1_ROLE_ID, REGION_ROLES, WAITLIST_REGION_ROLES, ALL_WAITLIST_ROLES, HIGH_TIER_ROLE_IDS, HIGH_TIER_TICKET_ROLES, TIERS, ALL_TIER_ROLE_IDS, REGION_CHANNELS, ROLES, EmbedBuilder, AttachmentBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle, ModalBuilder, TextInputBuilder, TextInputStyle, ChannelType, PermissionFlagsBits } = context;
@@ -13,12 +14,19 @@ client.on('interactionCreate', async interaction => {
     if (interaction.guildId !== GUILD_ID) return;
 
     if (interaction.isStringSelectMenu() && interaction.customId === 'support_panel_category') {
-        const category = embeds.supportPanel.categories[interaction.values[0]];
+        const categoryKey = interaction.values[0];
+        const category = embeds.supportPanel.categories[categoryKey];
         if (!category) return;
-        return interaction.reply({
-            content: format(embeds.supportPanel.selected, { category }),
-            flags: MessageFlags.Ephemeral
-        });
+        await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+        try {
+            const result = await createSupportTicket(interaction, categoryKey, context.SUPPORT_CATEGORIES[categoryKey], db, saveData);
+            return interaction.editReply({ content: result
+                ? format(embeds.supportPanel.created, result)
+                : embeds.supportPanel.missingCategory });
+        } catch (error) {
+            console.error('Failed to create support ticket:', error.message);
+            return interaction.editReply({ content: 'Could not create the support ticket.' });
+        }
     }
 
     // ==========================================
