@@ -15,8 +15,9 @@ const data = new SlashCommandBuilder()
             { name: 'Lower', value: 'lower' }
         ));
 
-async function execute({ interaction, executorMember, TICKET_STAFF_ROLES, db, saveData, embeds, replyMissingPermissions }) {
-    if (!executorMember?.roles?.cache?.some(role => TICKET_STAFF_ROLES.includes(role.id))) {
+async function execute({ interaction, executorMember, STAFF_ONLY_ROLES, STAFF_ROLE_IDS, db, saveData, embeds, replyMissingPermissions, actionOverride }) {
+    const staffIds = [...STAFF_ONLY_ROLES.map(role => role.id), ...STAFF_ROLE_IDS];
+    if (!executorMember?.roles?.cache?.some(role => staffIds.includes(role.id))) {
         return replyMissingPermissions(interaction);
     }
     const channel = interaction.channel;
@@ -26,7 +27,7 @@ async function execute({ interaction, executorMember, TICKET_STAFF_ROLES, db, sa
     }
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     try {
-        const action = interaction.options.getString('action', true);
+        const action = actionOverride || interaction.options.getString('action', true);
         const text = embeds.supportTicket;
         if (action === 'close') {
             await closeSupportTicket(channel, record, saveData, 'Closed by staff.');

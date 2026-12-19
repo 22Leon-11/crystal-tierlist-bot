@@ -130,6 +130,15 @@ supportPanel:
 
 supportTicket:
   title: "Support Ticket"
+  welcomeTitle: "{category} | Support Ticket"
+  welcomeDescription: |-
+    Welcome <@{userId}>! Please describe your request here.
+    Staff can manage this ticket using the buttons below.
+  buttons:
+    exempt: "Exempt"
+    close: "Close"
+    lower: "Lower"
+    elevate: "Elevate"
   closed: "Ticket closed."
   exempt: "This ticket is exempt from automatic closing."
   elevated: "Ticket moved to the top of its category."

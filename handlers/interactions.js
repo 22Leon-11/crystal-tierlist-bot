@@ -36,6 +36,13 @@ client.on('interactionCreate', async interaction => {
         const customId = interaction.customId;
         const userId = interaction.user.id;
 
+        if (customId.startsWith('support_ticket_action_')) {
+            const action = customId.slice('support_ticket_action_'.length);
+            if (!['exempt', 'close', 'lower', 'elevate'].includes(action)) return;
+            const ticketsCommand = commands.find(command => command.data.name === 'tickets');
+            return ticketsCommand.execute({ ...context, interaction, executorMember: interaction.member, actionOverride: action });
+        }
+
         // --- BUTTON: JOIN QUEUE ---
         if (customId.startsWith('join_queue_')) {
             const region = customId.replace('join_queue_', '');
