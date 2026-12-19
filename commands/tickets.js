@@ -4,10 +4,16 @@ const { closeSupportTicket } = require('../utils/supportTickets');
 const data = new SlashCommandBuilder()
     .setName('tickets')
     .setDescription('Manage support tickets')
-    .addSubcommand(sub => sub.setName('close').setDescription('Close this support ticket'))
-    .addSubcommand(sub => sub.setName('exempt').setDescription('Exclude this ticket from automatic closing'))
-    .addSubcommand(sub => sub.setName('elevate').setDescription('Move this ticket to the top of its category'))
-    .addSubcommand(sub => sub.setName('lower').setDescription('Move this ticket to the bottom of its category'));
+    .addStringOption(option => option
+        .setName('action')
+        .setDescription('Choose a ticket action')
+        .setRequired(true)
+        .addChoices(
+            { name: 'Close', value: 'close' },
+            { name: 'Exempt', value: 'exempt' },
+            { name: 'Elevate', value: 'elevate' },
+            { name: 'Lower', value: 'lower' }
+        ));
 
 async function execute({ interaction, executorMember, TICKET_STAFF_ROLES, db, saveData, embeds, replyMissingPermissions }) {
     if (!executorMember?.roles?.cache?.some(role => TICKET_STAFF_ROLES.includes(role.id))) {
@@ -20,7 +26,7 @@ async function execute({ interaction, executorMember, TICKET_STAFF_ROLES, db, sa
     }
     await interaction.deferReply({ flags: MessageFlags.Ephemeral });
     try {
-        const action = interaction.options.getSubcommand();
+        const action = interaction.options.getString('action', true);
         const text = embeds.supportTicket;
         if (action === 'close') {
             await closeSupportTicket(channel, record, saveData, 'Closed by staff.');
