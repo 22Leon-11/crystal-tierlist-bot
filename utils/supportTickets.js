@@ -1,4 +1,5 @@
 const { ChannelType, EmbedBuilder } = require('discord.js');
+const { ensureSupportCategory } = require('./supportCategories');
 
 const INACTIVITY_MS = 24 * 60 * 60 * 1000;
 
@@ -40,14 +41,12 @@ function startSupportActivity({ client, config, db, saveData }) {
     timer.unref();
 }
 
-async function createSupportTicket(interaction, categoryKey, categoryId, db, saveData) {
-    if (!categoryId) return null;
+async function createSupportTicket(interaction, categoryKey, configuredIds, db, saveData) {
     const existing = Object.entries(db.supportTickets).find(([, ticket]) =>
         ticket.ownerId === interaction.user.id && ticket.category === categoryKey && !ticket.closed
     );
     if (existing) return { channelId: existing[0] };
-    const parent = await interaction.guild.channels.fetch(categoryId).catch(() => null);
-    if (parent?.type !== ChannelType.GuildCategory) return null;
+    const parent = await ensureSupportCategory(interaction.guild, categoryKey, configuredIds, db, saveData);
     const username = interaction.user.username.toLowerCase().replace(/[^a-z0-9_-]/g, '');
     const channel = await interaction.guild.channels.create({
         name: `🟡-${categoryKey}-${username || interaction.user.id}`.slice(0, 100),

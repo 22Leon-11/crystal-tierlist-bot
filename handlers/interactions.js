@@ -19,7 +19,7 @@ client.on('interactionCreate', async interaction => {
         if (!category) return;
         await interaction.deferReply({ flags: MessageFlags.Ephemeral });
         try {
-            const result = await createSupportTicket(interaction, categoryKey, context.SUPPORT_CATEGORIES[categoryKey], db, saveData);
+            const result = await createSupportTicket(interaction, categoryKey, context.SUPPORT_CATEGORIES, db, saveData);
             return interaction.editReply({ content: result
                 ? format(embeds.supportPanel.created, result)
                 : embeds.supportPanel.missingCategory });

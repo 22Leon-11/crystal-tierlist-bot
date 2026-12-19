@@ -176,6 +176,16 @@ async function initSupportPanel(profile) {
     }
 }
 
+async function initSupportCategories(profile) {
+    const { CATEGORY_NAMES, ensureSupportCategory } = require('./utils/supportCategories');
+    const guild = await client.guilds.fetch(profile.config.GUILD_ID).catch(() => null);
+    if (!guild) return;
+    for (const key of Object.keys(CATEGORY_NAMES)) {
+        await ensureSupportCategory(guild, key, profile.config.SUPPORT_CATEGORIES, profile.db, profile.saveData)
+            .catch(error => console.error(`[${profile.name}] Could not initialize ${key} support category:`, error.message));
+    }
+}
+
 async function recoverQueuePanels(profile) {
     const { name, config, db, saveData, queues, renderers } = profile;
     const guild = await client.guilds.fetch(config.GUILD_ID).catch(() => null);
@@ -233,6 +243,7 @@ client.once('ready', async () => {
         await registerCommands(profile);
         await recoverQueuePanels(profile);
         await initWaitlistPanel(profile);
+        await initSupportCategories(profile);
         await initSupportPanel(profile);
     }
 
